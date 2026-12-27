@@ -1,4 +1,4 @@
-/* SALMA 2027 — site styles. Palette: night sky over the bay, SALMA brand gradient. */
+/* SALMA 2027 — site styles. Palette: night sky over the bay, golden-hour hero, SALMA brand gradient. */
 :root {
   --ink: #0b1626;
   --ink-2: #22324a;
@@ -10,6 +10,7 @@
   --night: #071220;
   --night-2: #0c2038;
   --night-3: #12304f;
+  --dusk: #110a28;
   --orange: #c8401c;
   --orange-hover: #a93514;
   --orange-bright: #ff7a3d;
@@ -122,8 +123,7 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
   min-height: min(720px, calc(100vh - var(--header-h)));
   color: #fff;
   background:
-    radial-gradient(900px 420px at 12% 0%, rgba(122, 92, 250, 0.22), transparent 65%),
-    linear-gradient(180deg, var(--night) 0%, var(--night-2) 55%, var(--night-3) 100%);
+    linear-gradient(180deg, var(--dusk) 0%, #2b1546 40%, #5e2459 61%, #40183d 76%, #150a1e 100%);
 }
 .hero-art, .page-hero-art {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -131,7 +131,7 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 }
 .hero-shade {
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(7, 18, 32, 0.95) 0%, rgba(7, 18, 32, 0.88) 38%, rgba(7, 18, 32, 0.3) 64%, rgba(7, 18, 32, 0) 100%);
+  background: linear-gradient(90deg, rgba(17, 10, 40, 0.93) 0%, rgba(17, 10, 40, 0.8) 36%, rgba(17, 10, 40, 0.18) 62%, rgba(17, 10, 40, 0) 100%);
 }
 .hero-inner { position: relative; padding: 88px 0 128px; }
 .eyebrow {
@@ -166,7 +166,7 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 /* Inner page hero */
 .page-hero {
   position: relative; overflow: hidden; padding: 72px 0 64px; color: #fff;
-  background: linear-gradient(180deg, var(--night) 0%, var(--night-2) 100%);
+  background: linear-gradient(180deg, var(--dusk) 0%, #24123f 100%);
 }
 .page-hero-art {
   opacity: 0.4;
@@ -335,7 +335,8 @@ abbr[title] { text-decoration: underline dotted; cursor: help; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .hero-inner { padding: 64px 0 150px; }
-  .hero-shade { background: linear-gradient(180deg, rgba(7, 18, 32, 0.88) 0%, rgba(7, 18, 32, 0.6) 60%, rgba(7, 18, 32, 0.15) 100%); }
+  .hero-art { object-position: 83% bottom; }
+  .hero-shade { background: linear-gradient(180deg, rgba(17, 10, 40, 0.9) 0%, rgba(17, 10, 40, 0.62) 60%, rgba(17, 10, 40, 0.15) 100%); }
   .news li { grid-template-columns: 1fr; gap: 4px; }
   .footer-grid { grid-template-columns: 1fr; }
   .speaker-placeholders span { width: 64px; height: 64px; }

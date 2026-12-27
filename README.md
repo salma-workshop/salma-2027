@@ -24,6 +24,7 @@ Styles: `assets/css/site.css`. Script: `assets/js/site.js`.
 ## Artwork
 
 `scripts/make_art.py` regenerates `assets/img/hero-bridge.svg`, `logo-mark.svg` and `favicon.svg` (Python 3, standard library only).
+The hero is the Golden Gate Bridge at golden hour, seen from the Marin Headlands (1920x720, anchored bottom-right so narrow screens crop the left side).
 `og-image.png`, `favicon-32.png` and `apple-touch-icon.png` are static exports of that artwork.
 
 ## Local preview
