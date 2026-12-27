@@ -1,0 +1,12 @@
+<div class="topic-grid">
+  {%- for t in site.data.topics %}
+  <article class="topic-card">
+    <h3>{{ t.group }}</h3>
+    <ul>
+      {%- for i in t.items %}
+      <li>{{ i }}</li>
+      {%- endfor %}
+    </ul>
+  </article>
+  {%- endfor %}
+</div>

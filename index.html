@@ -1,0 +1,145 @@
+---
+layout: default
+title: Home
+body_class: home
+---
+<section class="hero">
+  <img class="hero-art" src="{{ '/assets/img/hero-bridge.svg' | relative_url }}" alt="" aria-hidden="true">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <p class="eyebrow">{{ site.edition }} · Co-located with <a href="{{ site.conference.url }}">{{ site.conference.name }}</a></p>
+    <h1 class="hero-title">SALMA <span class="gradient-text">2027</span></h1>
+    <p class="hero-subtitle">{{ site.tagline }}</p>
+    <ul class="hero-meta">
+      <li>{% include icon.html name="calendar" %}{{ site.conference.dates }}</li>
+      <li>{% include icon.html name="pin" %}{{ site.conference.location }}</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/call-for-papers/' | relative_url }}">Call for Papers {% include icon.html name="arrow" %}</a>
+      <a class="btn btn-ghost" href="#dates">Important Dates</a>
+    </div>
+    <div class="countdown" data-countdown hidden>
+      {% include icon.html name="clock" %}
+      <span class="countdown-label">Next deadline</span>
+      <span><strong data-countdown-event></strong> · <span data-countdown-date></span> (AoE)</span>
+      <span class="countdown-days" data-countdown-days></span>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="salma-dates">[
+{%- for d in site.data.dates -%}
+{"event":{{ d.event | jsonify }},"label":{{ d.date | date: "%B %-d, %Y" | jsonify }},"deadline":"{{ d.date | date: '%Y-%m-%d' }}T23:59:00-12:00","countdown":{% if d.countdown %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]</script>
+
+<section class="section" id="about">
+  <div class="container split">
+    <div>
+      <p class="kicker">About the workshop</p>
+      <h2>Speech and audio as first-class language modalities</h2>
+      <p>Speech and audio are among the most natural, information-dense, and temporally grounded forms of human communication, yet they remain under-explored in mainstream large language model (LLM) research. They bring challenges that text does not: continuous temporal structure, multi-scale semantics, paralinguistic cues, interaction dynamics, and audio-specific safety risks such as impersonation and audio deepfakes.</p>
+      <p><strong>SALMA</strong> focuses on LLM-based approaches that treat speech and audio as first-class linguistic modalities rather than auxiliary inputs. After the inaugural edition at ICASSP 2025 (200+ attendees, 25 accepted papers) and the second edition at EMNLP 2026 in Budapest (19 accepted papers and six keynote talks), the third edition comes to <a href="{{ site.conference.url }}">{{ site.conference.name }}</a> in San Francisco to consolidate recent progress and define the next research agenda.</p>
+    </div>
+    <ul class="feature-list">
+      <li>
+        <h3>Models and methods</h3>
+        <p>Architectures, training paradigms, data creation, alignment, and evaluation for large audio-language models.</p>
+      </li>
+      <li>
+        <h3>All of audio</h3>
+        <p>Speech, non-speech sounds, music, and mixed audio environments.</p>
+      </li>
+      <li>
+        <h3>One community</h3>
+        <p>Bridging the NLP and speech/audio communities around shared architectures, objectives, benchmarks, and evaluation practices.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" id="dates">
+  <div class="container narrow">
+    <p class="kicker">Important dates</p>
+    <h2>Key deadlines</h2>
+    {% include dates.html %}
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="container">
+    <p class="kicker">Call for papers</p>
+    <h2>Topics of interest</h2>
+    <p class="section-lead">We welcome long and short papers, archival or non-archival, through direct submission or ARR commitment. Topics include, but are not limited to:</p>
+    {% include topics.html %}
+    <a class="btn btn-primary" href="{{ '/call-for-papers/' | relative_url }}">Read the full call for papers {% include icon.html name="arrow" %}</a>
+  </div>
+</section>
+
+<section class="section section--dark" id="speakers">
+  <div class="container speakers">
+    <div>
+      <p class="kicker">Keynotes</p>
+      <h2>Keynote speakers</h2>
+      <p>To be announced. SALMA 2026 featured six keynote talks from academia and industry; stay tuned for the SALMA 2027 lineup.</p>
+    </div>
+    <div class="speaker-placeholders" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="organizers">
+  <div class="container">
+    <p class="kicker">People</p>
+    <h2>Organizers</h2>
+    {% include people.html %}
+  </div>
+</section>
+
+<section class="section section--tint" id="past-editions">
+  <div class="container">
+    <p class="kicker">History</p>
+    <h2>Past editions</h2>
+    <div class="edition-grid">
+      {%- for e in site.data.editions %}
+      <article class="edition">
+        <p class="edition-tag">{{ e.edition }}</p>
+        <h3>{{ e.name }} at {{ e.venue }}</h3>
+        <p class="edition-meta">{% include icon.html name="pin" %}{{ e.place }} · {{ e.when }}</p>
+        <p>{{ e.summary }}</p>
+        {%- if e.links %}
+        <div class="edition-links">
+          {%- for l in e.links %}
+          <a class="link-pill" href="{{ l.url }}">{{ l.label }} {% include icon.html name="arrow" %}</a>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <div class="container narrow">
+    <p class="kicker">Updates</p>
+    <h2>News</h2>
+    <ul class="news">
+      {%- for n in site.data.news %}
+      <li><span class="news-date">{{ n.date }}</span><p>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--contact" id="contact">
+  <div class="container contact">
+    <h2>Get in touch</h2>
+    <p>Questions about submissions or the workshop? Write to the organizers.</p>
+    <div class="contact-links">
+      <a class="btn btn-light" href="mailto:{{ site.contact.email }}">{% include icon.html name="mail" %}{{ site.contact.email }}</a>
+      <a class="btn btn-ghost" href="{{ site.contact.x }}">{% include icon.html name="x" %}X</a>
+      <a class="btn btn-ghost" href="{{ site.contact.bluesky }}">{% include icon.html name="bluesky" %}Bluesky</a>
+    </div>
+  </div>
+</section>

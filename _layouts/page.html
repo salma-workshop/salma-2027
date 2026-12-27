@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <img class="page-hero-art" src="{{ '/assets/img/hero-bridge.svg' | relative_url }}" alt="" aria-hidden="true">
+  <div class="container page-hero-inner">
+    <p class="eyebrow">SALMA 2027 · {{ site.conference.name }} · {{ site.conference.location }}</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.lead %}
+    <p class="page-lead">{{ page.lead }}</p>
+    {%- endif %}
+  </div>
+</section>
+<div class="container page-body">
+  <article class="prose{% if page.wide %} prose--wide{% endif %}">
+{{ content }}
+  </article>
+</div>

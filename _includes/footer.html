@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/logo-mark.svg' | relative_url }}" alt="" width="32" height="32">
+        <span>SALMA <span class="brand-year">2027</span></span>
+      </a>
+      <p class="footer-about">{{ site.tagline }} ({{ site.edition }}), co-located with <a href="{{ site.conference.url }}">{{ site.conference.name }}</a>, {{ site.conference.dates }}, {{ site.conference.location }}.</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Explore</h2>
+      <ul class="footer-links">
+        {%- for item in site.data.nav %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Connect</h2>
+      <ul class="footer-links">
+        <li><a href="mailto:{{ site.contact.email }}">{% include icon.html name="mail" %}Email</a></li>
+        <li><a href="{{ site.contact.x }}">{% include icon.html name="x" %}X</a></li>
+        <li><a href="{{ site.contact.bluesky }}">{% include icon.html name="bluesky" %}Bluesky</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Past editions</h2>
+      <ul class="footer-links">
+        {%- for e in site.data.editions %}
+        {%- assign site_link = e.links | where: "label", "Website" | first %}
+        <li>{% if site_link %}<a href="{{ site_link.url }}">{{ e.name }} · {{ e.venue }}</a>{% else %}{{ e.name }} · {{ e.venue }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; 2027 SALMA Workshop</p>
+  </div>
+</footer>

@@ -1,0 +1,9 @@
+<ul class="people">
+  {%- for p in site.data.organizers %}
+  <li class="person">
+    <img src="{{ '/assets/img/organizers/' | append: p.photo | relative_url }}" alt="Photo of {{ p.name }}" width="120" height="120" loading="lazy">
+    <h3>{{ p.name }}</h3>
+    <p>{{ p.affiliation }}</p>
+  </li>
+  {%- endfor %}
+</ul>

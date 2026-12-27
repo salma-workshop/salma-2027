@@ -1,0 +1,30 @@
+title: "SALMA 2027"
+tagline: "Speech and Audio Language Models Workshop"
+edition: "3rd Edition"
+description: "SALMA 2027, the 3rd Speech and Audio Language Models Workshop, co-located with NAACL 2027 (June 1–5, 2027) in San Francisco, California."
+url: "https://salma-workshop.github.io"
+baseurl: "/salma-2027"
+
+conference:
+  name: "NAACL 2027"
+  url: "https://2027.naacl.org/"
+  dates: "June 1–5, 2027"
+  location: "San Francisco, California"
+
+contact:
+  email: "salma-workshop-chairs@googlegroups.com"
+  x: "https://x.com/SALMAworkshop26"
+  x_handle: "@SALMAworkshop26"
+  bluesky: "https://bsky.app/profile/salma-workshop.bsky.social"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+permalink: pretty
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - vendor

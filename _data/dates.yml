@@ -1,0 +1,19 @@
+# Single source for every date on the site (home timeline, CFP page and the
+# hero countdown). Deadlines are 11:59 PM AoE (UTC-12) on the given day.
+# countdown: true -> shown in the "next deadline" box on the home page.
+- event: "Direct paper submission deadline"
+  date: 2027-02-12
+  countdown: true
+- event: "ARR commitment deadline"
+  date: 2027-03-12
+  countdown: true
+- event: "Acceptance notification"
+  date: 2027-03-26
+- event: "Camera-ready deadline"
+  date: 2027-04-09
+  countdown: true
+- event: "Workshop"
+  date: 2027-06-01
+  until: 2027-06-05
+  display: "During NAACL 2027, June 1–5, 2027 (day TBA)"
+  workshop: true

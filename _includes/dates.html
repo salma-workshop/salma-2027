@@ -1,0 +1,13 @@
+<ol class="timeline">
+  {%- for d in site.data.dates %}
+  {%- assign until = d.until | default: d.date %}
+  <li class="timeline-item{% if d.workshop %} is-workshop{% endif %}" data-deadline="{{ until | date: '%Y-%m-%d' }}T23:59:00-12:00">
+    <span class="timeline-dot" aria-hidden="true"></span>
+    <div class="timeline-body">
+      <p class="timeline-event">{{ d.event }}</p>
+      <p class="timeline-date">{% if d.display %}{{ d.display }}{% else %}{{ d.date | date: "%A, %B %-d, %Y" }}{% endif %}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ol>
+<p class="fineprint">All deadlines are 11:59 PM <abbr title="Anywhere on Earth">AoE</abbr> (UTC−12).</p>

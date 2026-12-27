@@ -1,0 +1,39 @@
+- group: "Representations & tokenization"
+  items:
+    - "Discrete and continuous audio representations"
+    - "Audio tokenization and codec-based modeling"
+    - "Hierarchical and multilingual speech representations"
+- group: "Architectures & inference"
+  items:
+    - "Encoder-decoder and decoder-only speech/audio language models"
+    - "End-to-end, streaming, and low-latency inference"
+- group: "Training & data"
+  items:
+    - "Self-supervised, weakly supervised, and multimodal pre-training"
+    - "Scaling laws and synthetic data pipelines"
+    - "Instruction tuning and preference optimization"
+    - "Domain adaptation and personalization"
+- group: "Prompting & retrieval"
+  items:
+    - "Speech prompting and in-context learning"
+    - "Retrieval-augmented decoding"
+- group: "Spoken interaction"
+  items:
+    - "Spoken semantics, pragmatics, and discourse"
+    - "Prosody and paralinguistics"
+    - "Conversational grounding, turn-taking, and full-duplex dialogue"
+- group: "Generation"
+  items:
+    - "Controllable and expressive speech generation"
+    - "Audio and music generation"
+- group: "Evaluation & analysis"
+  items:
+    - "Benchmarks and human-centered or interactive evaluation"
+    - "Robustness, interpretability, and probing"
+- group: "Responsible & inclusive audio AI"
+  items:
+    - "Low-resource, multilingual, and accessibility-focused applications"
+    - "Privacy, consent, and dataset governance"
+    - "Bias, fairness, and inclusivity"
+    - "Voice cloning, impersonation, and misuse risks"
+    - "Efficiency and responsible deployment"
